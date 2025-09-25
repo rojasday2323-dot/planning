@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bitácora de Planning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📘 Bitácora de Planning</h1>
+
+    <form id="planningForm">
+
+      <label>Fecha:</label>
+      <input type="date" id="fecha" required>
+
+      <label>Atraso o en proceso:</label>
+      <input type="text" id="atraso_o_en_proceso" readonly>
+
+      <label>Status:</label>
+      <input type="text" id="status">
+
+      <label>Objetivo de la reunion:</label>
+      <textarea id="objetivo_de_la_reunion" rows="2"></textarea>
+
+      <label>Producto:</label>
+      <input list="listaProductos" id="producto">
+      <datalist id="listaProductos"></datalist>
+
+      <label>Sprint:</label>
+      <input type="text" id="sprint">
+
+      <label>Inicio de sprint:</label>
+      <input type="date" id="inicio_de_sprint">
+
+      <label>Fin de sprint:</label>
+      <input type="date" id="fin_de_sprint">
+
+      <label>Tipo deReunion:</label>
+      <select id="tipo_dereunion">
+        <option value="Planning">Planning</option>
+        <option value="Review/Retrospective">Review/Retrospective</option>
+        <option value="Review">Review</option>
+        <option value="Retrospective">Retrospective</option>
+      </select>
+
+      <label>PO:</label>
+      <input list="listaPO" id="po">
+      <datalist id="listaPO"></datalist>
+
+      <label>DevTeam:</label>
+      <input list="listaDEV" id="devteam">
+      <datalist id="listaDEV"></datalist>
+
+      <label>SM:</label>
+      <select id="sm">
+        <option value="Dayana">Dayana</option>
+        <option value="Hector">Héctor</option>
+        <option value="Dayana y Hector">Dayana y Héctor</option>
+      </select>
+
+      <label>Comentarios importantes:</label>
+      <textarea id="comentarios_importantes" rows="3"></textarea>
+
+      <button type="submit">➕ Agregar</button>
+    </form>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="🔍 Buscar en la bitácora...">
+      <button id="exportExcel">⬇ Exportar Excel</button>
+      <button id="importExcel">⬆ Importar Excel</button>
+      <input type="file" id="fileInput" accept=".xlsx,.xls" style="display:none">
+    </div>
+
+    <div id="history"></div>
+  </div>
+
+  <!-- Librería para Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.19.3/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
